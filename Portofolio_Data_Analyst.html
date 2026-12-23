@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portofolio Dewi Ayu Murtiningsih — proyek Data Analytics, Business Intelligence, SQL, Power BI, dan Tableau.">
+<title>Dewi Ayu Murtiningsih | Data Analytics Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--ink:#14213d;--muted:#64748b;--blue:#2457d6;--blue2:#eaf0ff;--gold:#f2bd45;--line:#e2e8f0;--green:#147d64}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "DM Sans",sans-serif}
+a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:800 19px "Manrope",sans-serif;letter-spacing:-.5px;text-decoration:none}.brand span{color:var(--blue)}
+.navlinks{display:flex;gap:25px;align-items:center}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:700}.navlinks a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 19px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;transition:.2s}
+.primary{background:var(--blue);color:white}.primary:hover{background:#1947b8;transform:translateY(-1px)}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink)}.secondary:hover{border-color:var(--blue);color:var(--blue)}
+.hero{padding:88px 0 78px;background:linear-gradient(125deg,#eef3ff 0%,#f8fafc 62%,#fff8e8 100%)}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:55px;align-items:center}
+.kicker,.section-kicker{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+h1,h2,h3{font-family:"Manrope",sans-serif;line-height:1.2;letter-spacing:-.6px}
+h1{font-size:clamp(38px,5vw,58px);margin:14px 0 18px;max-width:720px}
+h1 span{color:var(--blue)}.hero p{max-width:650px;color:var(--muted);font-size:17px;margin:0 0 25px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.profile-card{background:white;border:1px solid var(--line);border-radius:22px;padding:27px;box-shadow:0 18px 50px #14213d12}
+.avatar{width:76px;height:76px;border-radius:20px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font:800 27px "Manrope";margin-bottom:18px}
+.profile-card h3{font-size:19px;margin:0 0 5px}.profile-card p{font-size:14px;margin:0;color:var(--muted)}
+.profile-meta{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;display:grid;gap:8px;font-size:13px;color:var(--muted)}
+section{padding:76px 0}.section-head{max-width:650px;margin-bottom:32px}.section-head h2{font-size:34px;margin:8px 0 10px}.section-head p{color:var(--muted);margin:0}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 28px #14213d08}
+.project-visual{min-height:165px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#172b58,#2863c9);color:white}
+.project-visual.gold{background:linear-gradient(135deg,#243653,#b17b24)}
+.project-visual.green{background:linear-gradient(135deg,#12483f,#279579)}
+.visual-label{font-size:11px;font-weight:800;letter-spacing:1.5px;opacity:.8}.visual-title{font:800 23px "Manrope";max-width:260px;line-height:1.2}
+.project-body{padding:22px;display:flex;flex-direction:column;flex:1}.status{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800;color:var(--green)}
+.status.progress{color:#9a6700}.project h3{font-size:19px;margin:8px 0 10px}.project p{font-size:14px;color:var(--muted);margin:0 0 15px}
+.project ul{padding-left:18px;margin:0 0 18px;color:var(--muted);font-size:13px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.tags span{background:var(--blue2);color:var(--blue);font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px}
+.project-link{display:flex;gap:15px;flex-wrap:wrap;margin-top:18px;font-size:13px;font-weight:700;color:var(--blue)}.project-link a{text-decoration:none}.project-link a:hover{text-decoration:underline}
+.note{margin-top:22px;padding:14px 17px;background:#fff8e8;border:1px solid #f5dfaa;border-radius:10px;color:#73551b;font-size:13px}
+.skills{background:#eef3ff}.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.skill{background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.skill h3{font-size:18px;margin:0 0 8px}.skill p{color:var(--muted);font-size:14px;margin:0 0 12px}.skill strong{font-size:12px;color:var(--blue)}
+.tool-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}.tool-list span{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:700;color:#475569}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.process{padding:20px;background:white;border:1px solid var(--line);border-radius:14px}.num{width:34px;height:34px;border-radius:10px;background:var(--blue);color:white;display:grid;place-items:center;font-weight:800}.process h3{font-size:16px;margin:14px 0 6px}.process p{font-size:13px;color:var(--muted);margin:0}
+.education{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.edu-card{border-left:4px solid var(--gold);padding:4px 0 4px 20px}.edu-card h3{font-size:19px;margin:0 0 5px}.edu-card p{margin:3px 0;color:var(--muted);font-size:14px}
+.contact{background:#172b58;color:white}.contact .section-kicker{color:#f4c85f}.contact h2{font-size:34px;margin:8px 0}.contact p{color:#d5def0;max-width:650px}.contact-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.contact .secondary{background:transparent;border-color:#7182a6;color:white}
+footer{padding:25px 0;color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:30px}.profile-card{max-width:440px}.project-grid{grid-template-columns:1fr 1fr}.skill-grid{grid-template-columns:1fr 1fr}.process-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.wrap{width:min(100% - 30px,1100px)}nav{padding:13px 0;align-items:flex-start;flex-direction:column}.navlinks{gap:15px;flex-wrap:wrap}.navlinks a{font-size:12px}.hero{padding:58px 0}.project-grid,.skill-grid,.process-grid{grid-template-columns:1fr}section{padding:58px 0}.section-head h2,.contact h2{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">Dewi<span>.</span></a>
+    <div class="navlinks">
+      <a href="#proyek">Proyek</a><a href="#keahlian">Keahlian</a><a href="#proses">Proses</a><a href="#pendidikan">Pendidikan</a><a href="#kontak">Kontak</a>
+    </div>
+    <a class="btn primary" href="#kontak">Hubungi Saya</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="kicker">PORTOFOLIO · DATA ANALYTICS & BUSINESS INTELLIGENCE</div>
+      <h1>Mengubah data menjadi <span>insight yang bermakna.</span></h1>
+      <p>Saya lulusan Sistem Informasi yang tertarik pada Data Analytics dan Business Intelligence. Saya mengerjakan proyek pengolahan data, analisis menggunakan SQL, serta penyajian informasi melalui dashboard interaktif.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#proyek">Lihat Proyek</a>
+        <a class="btn secondary" href="#kontak">Hubungi Saya</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="avatar">DA</div>
+      <h3>Dewi Ayu Murtiningsih</h3>
+      <p>Information Systems Graduate</p>
+      <div class="profile-meta">
+        <span>Universitas Amikom Yogyakarta</span>
+        <span>Indonesia · Terbuka untuk peluang kerja</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">SELECTED PROJECTS</div>
+      <h2>Proyek pilihan</h2>
+      <p>Beberapa proyek yang menggambarkan proses saya dalam memahami data, menyusun analisis, dan membangun visualisasi untuk mendukung pemahaman terhadap suatu masalah.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project">
+        <div class="project-visual"><div class="visual-label">SQL SERVER · POWER BI</div><div class="visual-title">E-Commerce Data Analysis</div></div>
+        <div class="project-body">
+          <div class="status">Completed</div>
+          <h3>Avora E-Commerce Data Analysis</h3>
+          <p>Proyek analisis data e-commerce Brasil menggunakan dataset publik Olist. Proyek ini mencakup proses pengolahan data dengan SQL Server dan pembuatan dashboard untuk mengeksplorasi performa pesanan, penjualan, pelanggan, produk, dan pengiriman.</p>
+          <ul><li>Menyusun staging dan data warehouse sederhana.</li><li>Membuat view analitis dan melakukan validasi relasi serta rekonsiliasi nilai.</li><li>Membangun dashboard Power BI untuk overview bisnis, penjualan & pesanan, serta pelanggan & produk.</li></ul>
+          <div class="tags"><span>SQL Server</span><span>Power BI</span><span>Data Modeling</span><span>DAX</span></div>
+          <div class="project-link"><a href="https://github.com/dewining11/ovara-ecommerce-analysis" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual gold"><div class="visual-label">EXCEL · POWER BI</div><div class="visual-title">Project Performance</div></div>
+        <div class="project-body">
+          <div class="status">Completed</div>
+          <h3>Project Performance Dashboard</h3>
+          <p>Proyek Business Intelligence untuk memantau kinerja proyek melalui analisis biaya, perkembangan jadwal, dan risiko. Dashboard disusun menjadi empat bagian agar informasi dapat ditinjau dari ringkasan hingga detail proyek.</p>
+          <ul><li>Executive Dashboard untuk ringkasan performa.</li><li>Cost Analysis untuk pemantauan biaya.</li><li>Schedule & Risk serta Project Detail untuk melihat perkembangan dan informasi proyek.</li></ul>
+          <div class="tags"><span>Microsoft Excel</span><span>Power BI</span><span>Data Visualization</span></div>
+          <div class="project-link"><a href="https://github.com/dewining11/project-performance-dashboard" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual green"><div class="visual-label">TABLEAU · HR ANALYTICS</div><div class="visual-title">Workforce Insights</div></div>
+        <div class="project-body">
+          <div class="status progress">Completed</div>
+          <h3>HR Analytics Dashboard</h3>
+          <p>Proyek analisis data sumber daya manusia untuk mengeksplorasi karakteristik karyawan, kepuasan kerja, distribusi tenaga kerja, dan pola attrition menggunakan Tableau.</p>
+          <ul><li>Mengkaji data demografi dan informasi pekerjaan karyawan.</li><li>Menganalisis attrition berdasarkan gender, departemen, kelompok usia, dan bidang pendidikan.</li><li>Menyusun dashboard HR Analytics satu halaman di Tableau.</li></ul>
+          <div class="tags"><span>Tableau</span><span>Microsoft Excel</span><span>HR Analytics</span></div>
+          <div class="project-link"><a href="https://github.com/dewining11/HR-Analytics-Dashboard" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual gold"><div class="visual-label">MICROSOFT EXCEL</div><div class="visual-title">Sales Analysis</div></div>
+        <div class="project-body">
+          <div class="status progress">Completed</div>
+          <h3>Sales Analysis with Excel</h3>
+          <p>Proyek analisis penjualan menggunakan Microsoft Excel untuk menunjukkan kemampuan dalam menyiapkan data, melakukan perhitungan, merangkum performa penjualan, dan menyajikan hasil analisis.</p>
+          <ul><li>Memeriksa dan membersihkan dataset penjualan.</li><li>Menggunakan formula Excel dan PivotTable untuk merangkum data.</li><li>Menganalisis revenue dan profit serta menyusun laporan penjualan.</li></ul>
+          <div class="tags"><span>Microsoft Excel</span><span>Data Cleaning</span><span>PivotTable</span><span>Sales Analysis</span></div>
+          <div class="project-link"><a href="https://github.com/dewining11/HR-Analytics-Dashboard" target="_blank" rel="noopener">GitHub Repository ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-visual"><div class="visual-label">PYTHON · MACHINE LEARNING</div><div class="visual-title">Hypertension Prediction</div></div>
+        <div class="project-body">
+          <div class="status">Research & Publication</div>
+          <h3>Hypertension Prediction Model Evaluation</h3>
+          <p>Penelitian klasifikasi untuk mengevaluasi dan merekomendasikan model machine learning dalam prediksi hipertensi. Proyek ini menggunakan pendekatan boosting untuk membandingkan performa model berdasarkan metrik evaluasi.</p>
+          <ul><li>Mengolah dan menyiapkan dataset untuk pemodelan.</li><li>Mengevaluasi model boosting menggunakan metrik klasifikasi.</li><li>Menganalisis hasil evaluasi untuk menentukan model dengan performa terbaik pada dataset penelitian.</li></ul>
+          <div class="tags"><span>Python</span><span>Machine Learning</span><span>Classification</span><span>CatBoost</span></div>
+          <div class="project-link"><a href="https://jurnal.polibatam.ac.id/index.php/JAIC/article/view/10400" target="_blank" rel="noopener">Research publication ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="keahlian">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">SKILLS & TOOLS</div>
+      <h2>Keahlian dan tools</h2>
+      <p>Area yang telah saya gunakan dalam proses belajar dan pengerjaan proyek portofolio.</p>
+    </div>
+    <div class="skill-grid">
+      <article class="skill"><h3>Data Analysis</h3><p>Eksplorasi data, pemeriksaan kualitas data, analisis deskriptif, dan penyusunan insight berdasarkan pertanyaan analisis.</p><strong>Area: Data Exploration · Data Validation</strong></article>
+      <article class="skill"><h3>SQL & Data Management</h3><p>Menggunakan SQL untuk mengambil, mengolah, menggabungkan, dan memvalidasi data serta menyusun view untuk kebutuhan analisis.</p><strong>Tools: SQL Server · SSMS</strong></article>
+      <article class="skill"><h3>Data Visualization</h3><p>Menyusun dashboard dengan memperhatikan struktur informasi, pemilihan visual, indikator, dan kemudahan membaca hasil analisis.</p><strong>Tools: Power BI · Tableau (project in progress)</strong></article>
+      <article class="skill"><h3>Microsoft Excel</h3><p>Menyiapkan dan merapikan data, menggunakan formula, serta merangkum informasi dengan PivotTable untuk kebutuhan analisis dan pelaporan.</p><strong>Area: Data Cleaning · Formulas · PivotTable</strong></article>
+      <article class="skill"><h3>Python & Machine Learning</h3><p>Menggunakan Python dalam penelitian prediksi hipertensi, termasuk pemodelan klasifikasi, evaluasi performa, dan perbandingan model machine learning.</p><strong>Area: Python · Model Evaluation · Boosting Models</strong></article>
+    </div>
+    <div class="tool-list">
+      <span>Microsoft Excel</span><span>SQL Server</span><span>Power BI</span><span>Tableau</span><span>Python</span><span>Machine Learning</span><span>Data Cleaning</span><span>Data Modeling</span><span>Data Visualization</span>
+    </div>
+  </div>
+</section>
+
+<section id="proses">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">WORKFLOW</div>
+      <h2>Bagaimana saya mengerjakan proyek</h2>
+      <p>Alur kerja yang saya gunakan untuk menjaga proses analisis tetap terstruktur dan hasilnya dapat diperiksa.</p>
+    </div>
+    <div class="process-grid">
+      <article class="process"><div class="num">1</div><h3>Memahami Data</h3><p>Mengenali sumber, struktur, tipe data, dan konteks permasalahan.</p></article>
+      <article class="process"><div class="num">2</div><h3>Menyiapkan Data</h3><p>Memeriksa kualitas, membersihkan data, dan menyiapkan struktur analisis.</p></article>
+      <article class="process"><div class="num">3</div><h3>Menganalisis</h3><p>Mengolah data, memvalidasi hasil, dan mencari pola yang relevan.</p></article>
+      <article class="process"><div class="num">4</div><h3>Menyajikan Insight</h3><p>Membangun visualisasi dan menyampaikan temuan secara ringkas.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="pendidikan">
+  <div class="wrap">
+    <div class="section-head"><div class="section-kicker">EDUCATION</div><h2>Pendidikan</h2></div>
+    <div class="edu-card">
+      <h3>Universitas Amikom Yogyakarta</h3>
+      <p><strong>Sarjana Sistem Informasi</strong> · 2022–2026</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="wrap">
+    <div class="section-kicker">GET IN TOUCH</div>
+    <h2>Mari terhubung.</h2>
+    <p>Saya terbuka untuk kesempatan kerja, program pengembangan karier, maupun diskusi mengenai Data Analytics dan Business Intelligence.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="https://mail.google.com/mail/u/0/">Email Saya</a>
+      <a class="btn secondary" href="https://id.linkedin.com/in/dewi-ayu-murtiningsih-a566a7310" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn secondary" href="https://github.com/dewining11" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap footer-row"><span>© 2026 Dewi Ayu Murtiningsih</span><span>Data Analytics & Business Intelligence Portfolio</span></div></footer>
+</body>
+</html>
